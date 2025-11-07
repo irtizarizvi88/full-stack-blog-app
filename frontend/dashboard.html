@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <h2>📝 Blog Dashboard</h2>
+        </div>
+        <button class="btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Dashboard main content -->
+    <div class="button-blog">
+        <button onclick="openDashboard()">Start Blogging</button>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Blog form and list -->
+    <div class="form-container">
+        <div class="dashboard-container" style="display: none;" id="dashboard-container">
+            <button class="close-button" onclick="closeDashboard()">×</button>
+            <h2>Welcome <span id="current-user"></span> 👋</h2>
+
+            <!-- Blog creation form -->
+            <div class="create-post">
+                <label for="font-select" id="create-post-label">Choose Font</label>
+                <select id="font-select" onchange="changeFont()">
+                    <option value="Arial">Arial</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Courier New">Courier New</option>
+                </select>
+
+                <input type="text" id="post-title" placeholder="Enter post title">
+                <textarea id="post-content" placeholder="Write your blog..."></textarea>
+                <button onclick="addPost()">Add post</button>
+            </div>
+
+            <div class="public-blogs">
+  <h2>Recent Blogs</h2>
+  <div id="public-blogs-list"></div>
+</div>
+
+            <h2>📚 All Posts</h2>
+            <div id="posts-container"></div>
+        </div>
+    </div>
+
+
+    <script>
+        const token = localStorage.getItem('token');
+
+        if (!token) {
+            alert("Please login first to access your dashboard.");
+            window.location.href = "index.html";
+        } else {
+            
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const decodedData = JSON.parse(atob(base64));
+                document.getElementById('current-user').textContent = decodedData.id
+                    ? "User: " + decodedData.id.slice(-6) // last 6 chars of user ID
+                    : "Blogger";
+            } catch (err) {
+                document.getElementById('current-user').textContent = "Blogger";
+            }
+
+            // Load all blogs automatically
+            if (typeof getAllBlogs === 'function') {
+                getAllBlogs();
+            }
+        }
+    </script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

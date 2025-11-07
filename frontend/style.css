@@ -1,0 +1,378 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.public-blogs {
+  margin-top: 40px;
+  text-align: center;
+}
+.blog-card {
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px auto;
+  width: 80%;
+  background: #fafafa;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 5;
+}
+
+.dashboard-container {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  z-index: 10;
+}
+
+
+/* ----------------------------------------------------------------------------------------------------- */
+
+.form-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* SIGNUP AUR LOGIN DONO KE LIYE SAME STYLING */
+.signup-container,
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    border-radius: 120px;
+    padding: 60px 70px;
+    background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+    min-width: 450px;
+    max-width: 90%;
+}
+
+/* HEADINGS SAME SIZE */
+.signup-container h2,
+.login-container h2 {
+    color: white;
+    font-size: 80px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+/* INPUTS SAME SIZE */
+.signup-container input,
+.login-container input {
+    width: 100%;
+    max-width: 280px;
+    height: 45px;
+    border-radius: 10px;
+    font-size: 16px;
+    border: none;
+    margin-left: auto;
+    margin-right: auto;
+    outline: none;
+    padding: 10px 15px;
+}
+
+/* BUTTONS SAME SIZE */
+.signup-btn,
+.login-btn {
+    font-size: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 280px;
+    height: 50px;
+    color: white;
+    border: none;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.signup-btn {
+    background-color: #55cb94;
+}
+
+.login-btn {
+    background-color: #55cb94;
+}
+
+/* PARAGRAPHS SAME STYLING */
+.signup-container p,
+.login-container p {
+    color: white;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.signup-container a,
+.login-container a {
+    color: white;
+}
+
+/* LOGIN KO HIDE RAKHO */
+.login-container {
+    display: none;
+}
+
+span {
+    color: rgb(255, 209, 3);
+    font-size: 18px;
+    display: none;
+    margin-top: 4px;      
+}
+
+.signup-container span,
+.login-container span {
+    text-align: center;
+    width: 100%;
+    margin-left: 0;  
+}
+
+.btn-toggle {
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+    color: white;
+}
+
+.navbar  {
+    background-color: rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    height: 15vh;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-left img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50px;
+}
+
+.navbar h2 {
+    font-size: 60px;
+    color: white;
+}
+
+.navbar .btn {
+    color: white;
+    padding: 10px;
+    font-size: 25px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border: none;
+} 
+
+.button-blog {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.button-blog button {
+    font-size: 30px;
+    padding: 20px 20px;
+    border-radius: 30px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.dashboard-container {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40%;
+    max-width: 500px;
+    height: auto;
+    padding: 20px;
+    margin-bottom: 100px;
+    border-radius: 15px;
+    grid-template-columns: 1fr;
+    background-color: rgba(255, 255, 255, 0.4);
+    z-index: 20;
+    gap: 1px;
+    font-size: 18px;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 25px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 25;
+    font-size: 40px;
+}
+
+.dashboard-container h2 {
+    width: auto;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+#current-user {
+    display: inline-block; 
+    white-space: nowrap;   
+    overflow: hidden;      
+    text-overflow: ellipsis;
+    max-width: 10%;        
+}
+
+#font-select {
+    width: 100%;
+}
+
+.create-post {
+    display: grid;
+    gap: 20px; 
+    width: auto;
+}
+
+.create-post input,
+.create-post textarea {
+    width: 100%;
+    height: 8vh;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.create-post button {
+    width: fit-content;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    margin-left: auto;
+    margin-right: auto;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+    .create-post input,
+    .create-post textarea {
+        width: 70%;  
+        height: 45px; 
+        font-size: 14px;
+    }
+
+    .create-post button {
+        width: 70%; 
+        font-size: 16px;
+        margin-left: 0;
+    }
+
+    #font-select {
+        width: 70%;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        width: 90%;
+    }
+    .navbar h2 {
+        font-size: 5vw;
+    }
+    .button-blog button {
+        font-size: 20px;
+        padding: 15px 15px;
+    }
+    .signup-container h2,
+    .login-container h2 {
+        font-size: 50px;
+        text-align: center;
+    }
+    .signup-container,
+    .login-container {
+        min-width: 300px;
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .signup-container h2,
+    .login-container h2 {
+        font-size: 40px;
+    }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    opacity: 0.6;
+}
+
+.eye-icon:hover {
+    opacity: 1;
+}
+
+.eye-icon svg {
+    width: 100%;
+    height: 100%;
+}

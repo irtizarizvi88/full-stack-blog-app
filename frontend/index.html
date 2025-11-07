@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body class="animate__animated animate__bounce">
+
+    <div class="starry-bg" id="starry-bg"></div>
+
+
+    <div class="form-container">
+        <div class="signup-container">
+            <h2>Signup</h2>
+            <input type="text" name="" placeholder="Enter your username" id="username">
+            <span id="usernameError">Please enter usename</span>
+            <input type="email" name="" placeholder="Enter your email" id="email">
+            <span id="emailError">Invalid email</span>
+            <input type="password" name="" placeholder="password" id="password">
+            <span id="passwordError">Invalid password Must be 8 char...</span>
+            <button class="signup-btn" onclick="signupUser()">Sign Up</button>
+            <p>Already have an account <button class="btn-toggle" onclick="openPage('login')">Login</button></p>
+        </div>
+
+        <div class="login-container">
+            <h2>Login</h2>
+            <input type="text" placeholder="Enter your username" id="username-login">
+            <input type="password" placeholder="Enter your password" id="password-login">
+            <button class="login-btn" onclick="loginUser()">Login</button>
+            <p>Don't have an account <button class="btn-toggle" onclick="openPage('signup')">Signup</button></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
